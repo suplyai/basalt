@@ -1,17 +1,16 @@
 /**
  * Site-wide facts in one place.
  *
- * TODO before launch: the response number, email addresses and coverage hours
- * below are placeholders. The phone number is in Ofcom's reserved drama range
- * (028 9649 6xxx), so it cannot reach anyone by accident. Replace each with the
- * verified details.
+ * TODO before launch: the response number and email address below are
+ * placeholders. The freephone number is in Ofcom's range reserved for TV and
+ * film (0808 157 0xxx), so it cannot ring anyone by accident. Replace it with
+ * Basalt's own 0800 number, and the email with a real inbox.
  */
 export const contact = {
-  responsePhoneDisplay: '028 9649 6000',
-  responsePhoneHref: 'tel:+442896496000',
-  responseHours: 'Monday to Friday, 08:00 to 18:00 UK time',
-  responseHoursNote:
-    'Outside these hours, retained clients use their agreed activation route.',
+  responsePhoneDisplay: '0808 157 0000',
+  responsePhoneHref: 'tel:+448081570000',
+  responseHours: '24 hours a day, 7 days a week, 365 days a year',
+  responseHoursShort: 'Open 24/7, 365 days a year. Free to call.',
   enquiriesEmail: 'hello@basalt.example',
   location: 'Northern Ireland',
 } as const;

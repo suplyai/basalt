@@ -55,7 +55,7 @@ export function HelpAndReadiness() {
               <Phone className="h-6 w-6 text-signal" strokeWidth={1.6} />
               {contact.responsePhoneDisplay}
             </a>
-            <p className="mt-2 text-sm text-white/60">{contact.responseHours}</p>
+            <p className="mt-2 text-sm text-white/60">{contact.responseHoursShort}</p>
             <ButtonLink href={routes.underAttack} variant="light" className="mt-6">
               Get help now
             </ButtonLink>

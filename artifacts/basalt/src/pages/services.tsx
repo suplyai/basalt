@@ -55,7 +55,7 @@ const services: {
     id: 'readiness',
     title: 'Incident readiness',
     body: 'Practise a realistic disruption with the people who would run it. Take finance and operations through a suspicious supplier-payment change and establish who can pause payment, verify the instruction and preserve the decision record.',
-    points: ['Exercises built around your own operations', 'Decision records your board can review', 'Standby offered separately, with agreed hours and acknowledgement times'],
+    points: ['Exercises built around your own operations', 'Decision records your board can review', 'Retained incident support with agreed response times'],
     cta: { label: 'Plan an exercise', href: routes.contact },
     art: { variant: 'shore', palette: 'moss', seed: 12, highlights: 1 },
   },
