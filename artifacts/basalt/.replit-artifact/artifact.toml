@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Basalt"
+description = "A minimal coming-soon landing page for Basalt, displaying the brand name and a coming soon notice."
+version = "1.0.0"
+id = "artifacts/basalt"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 23076
+
+[services.development]
+run = "pnpm --filter @workspace/basalt run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/basalt", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/basalt/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "23076"
+BASE_PATH = "/"
