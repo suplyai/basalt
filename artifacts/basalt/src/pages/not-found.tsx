@@ -1,23 +1,22 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { AlertCircle } from 'lucide-react';
+import { CausewayArt } from '@/components/causeway/CausewayArt';
+import { ButtonLink } from '@/components/site/primitives';
+import { usePageMeta } from '@/lib/meta';
 
 export default function NotFound() {
+  usePageMeta({ title: 'Page not found | Basalt Cyber Security' });
   return (
-    <div className="min-h-screen w-full flex items-center justify-center bg-gray-50">
-      <Card className="w-full max-w-md mx-4">
-        <CardContent className="pt-6">
-          <div className="flex mb-4 gap-2">
-            <AlertCircle className="h-8 w-8 text-red-500" />
-            <h1 className="text-2xl font-bold text-gray-900">
-              404 Page Not Found
-            </h1>
-          </div>
-
-          <p className="mt-4 text-sm text-gray-600">
-            Did you forget to add the page to the router?
-          </p>
-        </CardContent>
-      </Card>
-    </div>
+    <section className="py-16 md:py-24">
+      <div className="container-x text-center">
+        <p className="eyebrow text-gray-60">404</p>
+        <h1 className="type-display mx-auto mt-5 max-w-[48rem]">This column is missing.</h1>
+        <p className="text-xl-body mx-auto mt-6 max-w-[36rem] text-gray-60">
+          The page you were looking for has moved or never existed.
+        </p>
+        <ButtonLink href="/" className="mt-8">
+          Back to the homepage
+        </ButtonLink>
+        <CausewayArt variant="shore" palette="stone" seed={404} className="mx-auto mt-16 aspect-[21/9] max-w-[60rem] rounded-[2rem]" />
+      </div>
+    </section>
   );
 }

@@ -1,7 +1,7 @@
 kind = "web"
 previewPath = "/"
 title = "Basalt"
-description = "A minimal coming-soon landing page for Basalt, displaying the brand name and a coming soon notice."
+description = "Marketing website for Basalt Cyber Security: home, services, team, partners, field notes, penetration test scoping and incident help pages."
 version = "1.0.0"
 id = "artifacts/basalt"
 router = "path"
