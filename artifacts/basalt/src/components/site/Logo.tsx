@@ -35,12 +35,7 @@ export function Logo({ className, inverse = false }: { className?: string; inver
       aria-label="Basalt Cyber Security, home"
     >
       <LogoMark className="h-[1.6rem] w-[1.875rem] transition-transform duration-300 group-hover:-translate-y-px" />
-      <span className="flex items-baseline gap-2.5">
-        <span className="wordmark text-[1.4375rem]">BASALT</span>
-        <span className={cn('hidden text-[0.8125rem] leading-none sm:inline', inverse ? 'text-white/60' : 'text-gray-60')}>
-          Cyber Security
-        </span>
-      </span>
+      <span className="wordmark text-[1.4375rem]">BASALT</span>
     </Link>
   );
 }
