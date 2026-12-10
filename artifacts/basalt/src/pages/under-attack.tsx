@@ -22,7 +22,7 @@ const reportLinks = [
 export default function UnderAttack() {
   usePageMeta({
     title: 'Under attack? Get help now | Basalt Cyber Security',
-    description: `Call ${contact.responsePhoneDisplay} to speak to a Basalt practitioner. Coverage: ${contact.responseHours}.`,
+    description: `Call ${contact.responsePhoneDisplay} to speak to a Basalt practitioner. Open ${contact.responseHours}.`,
   });
 
   const [name, setName] = useState('');
@@ -50,7 +50,7 @@ export default function UnderAttack() {
                   <span className="absolute inset-0 animate-ping rounded-full bg-error opacity-70 motion-reduce:hidden" />
                   <span className="relative h-2 w-2 rounded-full bg-error" />
                 </span>
-                Incident response
+                Incident response &middot; Open 24/7
               </p>
               <h1 className="type-display mt-6 max-w-[44rem]">Under attack? Call us now.</h1>
               <a
@@ -60,16 +60,15 @@ export default function UnderAttack() {
                 <Phone className="h-7 w-7" strokeWidth={1.8} />
                 {contact.responsePhoneDisplay}
               </a>
+              <p className="mt-4 text-[0.9375rem] text-white/70">Freephone from UK landlines and mobiles.</p>
               <dl className="mt-10 grid max-w-[48rem] gap-6 text-[0.9375rem] md:grid-cols-2">
                 <div>
-                  <dt className="text-white/60">Current coverage</dt>
+                  <dt className="text-white/60">Coverage</dt>
                   <dd className="mt-1">{contact.responseHours}</dd>
                 </div>
                 <div>
                   <dt className="text-white/60">Retained clients</dt>
-                  <dd className="mt-1">
-                    Use the activation route agreed in your contract. {contact.responseHoursNote}
-                  </dd>
+                  <dd className="mt-1">Use the activation route agreed in your contract.</dd>
                 </div>
               </dl>
             </div>

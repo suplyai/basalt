@@ -1,20 +1,45 @@
 /**
  * Site-wide facts in one place.
  *
- * TODO before launch: the response number, email addresses and coverage hours
- * below are placeholders. The phone number is in Ofcom's reserved drama range
- * (028 9649 6xxx), so it cannot reach anyone by accident. Replace each with the
- * verified details.
+ * TODO before launch: the response number and email address below are
+ * placeholders. The freephone number is in Ofcom's range reserved for TV and
+ * film (0808 157 0xxx), so it cannot ring anyone by accident. Replace it with
+ * Basalt's own 0800 number, and the email with a real inbox.
  */
 export const contact = {
-  responsePhoneDisplay: '028 9649 6000',
-  responsePhoneHref: 'tel:+442896496000',
-  responseHours: 'Monday to Friday, 08:00 to 18:00 UK time',
-  responseHoursNote:
-    'Outside these hours, retained clients use their agreed activation route.',
+  responsePhoneDisplay: '0808 157 0000',
+  responsePhoneHref: 'tel:+448081570000',
+  responseHours: '24 hours a day, 7 days a week, 365 days a year',
+  responseHoursShort: 'Open 24/7, 365 days a year. Free to call.',
   enquiriesEmail: 'hello@basalt.example',
   location: 'Northern Ireland',
 } as const;
+
+export type Accreditation = {
+  id: string;
+  name: string;
+  detail: string;
+  /** Certificate or registration number. Shown when set; leave empty until confirmed. */
+  reference?: string;
+  /** Official badge artwork issued with the certificate, e.g. '/accreditations/cyber-essentials.png'. */
+  badge?: string;
+};
+
+/**
+ * Accreditations listed at the bottom of the footer.
+ *
+ * TODO before launch: list only what Basalt holds today, and add each
+ * certificate or ICO registration number. The Cyber Essentials marks may only
+ * be shown with a current certificate, using the artwork issued with it. The
+ * ICO does not allow its logo to be used, so that entry stays text only.
+ */
+export const accreditations: Accreditation[] = [
+  { id: 'cyber-essentials', name: 'Cyber Essentials', detail: 'Certified' },
+  { id: 'cyber-essentials-plus', name: 'Cyber Essentials Plus', detail: 'Certified' },
+  { id: 'defence-cyber-certification', name: 'Defence Cyber Certification', detail: 'Level 0' },
+  { id: 'ni-cyber', name: 'NI Cyber', detail: 'Member' },
+  { id: 'ico', name: 'Registered with the ICO', detail: 'Information Commissioner’s Office' },
+];
 
 export const routes = {
   home: '/',

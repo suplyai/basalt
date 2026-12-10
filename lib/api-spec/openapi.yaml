@@ -10,6 +10,8 @@ servers:
 tags:
   - name: health
     description: Health operations
+  - name: lookup
+    description: Company website lookup
 paths:
   /healthz:
     get:
@@ -24,8 +26,243 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /company-lookup:
+    post:
+      operationId: companyLookup
+      tags: [lookup]
+      summary: Read a company's public website
+      description: >
+        Reads a few public pages of a company website and its public DNS records,
+        then returns a profile for the visitor to confirm. Nothing is scanned or tested.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyLookupRequest"
+      responses:
+        "200":
+          description: Profile built from the public website and public records
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyLookupResult"
+        "400":
+          description: The website address is not valid
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "422":
+          description: The website could not be read
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "429":
+          description: Too many lookups
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
+        "503":
+          description: Lookup is not available
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ApiError"
 components:
   schemas:
+    ApiError:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
+    CompanyLookupRequest:
+      type: object
+      properties:
+        website:
+          type: string
+          minLength: 3
+          maxLength: 253
+      required:
+        - website
+    CompanyLookupResult:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [complete, partial]
+        domain:
+          type: string
+        website:
+          type: string
+        pagesRead:
+          type: array
+          items:
+            type: string
+        elapsedMs:
+          type: integer
+        message:
+          type: string
+        profile:
+          $ref: "#/components/schemas/CompanyProfile"
+        firstLook:
+          type: array
+          items:
+            $ref: "#/components/schemas/FirstLookItem"
+        techSeen:
+          type: array
+          items:
+            $ref: "#/components/schemas/TechSeen"
+      required:
+        - status
+        - domain
+        - website
+        - pagesRead
+        - elapsedMs
+        - firstLook
+        - techSeen
+    CompanyProfile:
+      type: object
+      properties:
+        name:
+          type: string
+        summary:
+          type: string
+        sector:
+          type: string
+        customers:
+          type: string
+        sizeBand:
+          type: string
+          enum: [small, growing, enterprise, public-sector, unknown]
+        sizeReason:
+          type: string
+        locations:
+          type: array
+          items:
+            type: string
+        offerings:
+          type: array
+          items:
+            type: string
+        digitalServices:
+          type: array
+          items:
+            $ref: "#/components/schemas/DigitalService"
+        dataHandled:
+          type: array
+          items:
+            type: string
+        obligations:
+          type: array
+          items:
+            $ref: "#/components/schemas/Obligation"
+        aiUse:
+          type: string
+        toolsMentioned:
+          type: array
+          items:
+            type: string
+        suggestedFocus:
+          type: array
+          items:
+            $ref: "#/components/schemas/FocusSuggestion"
+        confidence:
+          type: string
+          enum: [high, medium, low]
+      required:
+        - name
+        - summary
+        - sector
+        - customers
+        - sizeBand
+        - sizeReason
+        - locations
+        - offerings
+        - digitalServices
+        - dataHandled
+        - obligations
+        - aiUse
+        - toolsMentioned
+        - suggestedFocus
+        - confidence
+    DigitalService:
+      type: object
+      properties:
+        name:
+          type: string
+        address:
+          type: string
+        kind:
+          type: string
+          enum: [website, customer-portal, online-payments, booking, mobile-app, api, staff-access, ai-assistant, other]
+        why:
+          type: string
+      required:
+        - name
+        - address
+        - kind
+        - why
+    Obligation:
+      type: object
+      properties:
+        name:
+          type: string
+        reason:
+          type: string
+      required:
+        - name
+        - reason
+    FocusSuggestion:
+      type: object
+      properties:
+        topic:
+          type: string
+          enum:
+            - Penetration test
+            - Incident readiness
+            - AI adoption review
+            - Continuing programme
+            - Review of a partner platform
+        reason:
+          type: string
+      required:
+        - topic
+        - reason
+    FirstLookItem:
+      type: object
+      properties:
+        id:
+          type: string
+        label:
+          type: string
+        status:
+          type: string
+          enum: [good, attention, info]
+        detail:
+          type: string
+      required:
+        - id
+        - label
+        - status
+        - detail
+    TechSeen:
+      type: object
+      properties:
+        name:
+          type: string
+        role:
+          type: string
+        partner:
+          type: boolean
+      required:
+        - name
+        - role
+        - partner
     HealthStatus:
       type: object
       properties:

@@ -5,8 +5,11 @@
  * weight 500). It is a licensed face, so it is first in the stack and Inter
  * stands in until the licensed files are added. To switch, drop the
  * woff2 files into /public/fonts and uncomment the @font-face rules below.
+ *
+ * The BASALT wordmark is set in Inter Bold on purpose: the brief's two
+ * Lausanne cuts stop at 550, and a browser-faked bold would look smeared.
  */
-@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..500&family=Azeret+Mono:wght@400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&family=Azeret+Mono:wght@400;500&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @plugin "@tailwindcss/typography";
@@ -85,6 +88,11 @@
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  /* Website lookup: an indeterminate bar sweeping across while the profile is written. */
+  @keyframes lookup-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
   }
 }
 
@@ -241,6 +249,13 @@
   .text-l-body { font-size: 1.125rem; line-height: 1.45; }
   @media (max-width: 767px) {
     .text-xl-body { font-size: 1.125rem; line-height: 1.4; }
+  }
+
+  .wordmark {
+    font-family: 'Inter', Arial, sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 1;
   }
 
   .eyebrow {
