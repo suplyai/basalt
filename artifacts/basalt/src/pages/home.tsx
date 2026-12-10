@@ -1,38 +1,58 @@
-export default function Home() {
-  return (
-    <main className="grain relative min-h-[100dvh] w-full overflow-hidden bg-background text-foreground flex flex-col">
-      {/* columnar jointing: faint hex-column verticals */}
-      <div aria-hidden className="pointer-events-none absolute inset-0 flex justify-between px-[6vw] opacity-0" style={{ animation: 'fade 0.8s ease 0.05s forwards' }}>
-        {Array.from({ length: 7 }).map((_, i) => (
-          <span key={i} className="w-px h-full bg-foreground/[0.06]" />
-        ))}
-      </div>
+import { Audiences } from '@/components/home/Audiences';
+import { ClosingCta } from '@/components/home/ClosingCta';
+import { FieldNoteBento } from '@/components/home/FieldNoteBento';
+import { HelpAndReadiness } from '@/components/home/HelpAndReadiness';
+import { Hero } from '@/components/home/Hero';
+import { HowItWorks } from '@/components/home/HowItWorks';
+import { PartnersContext } from '@/components/home/PartnersContext';
+import { PartnerStrip } from '@/components/home/PartnerStrip';
+import { PracticeBand } from '@/components/home/PracticeBand';
+import { TeamCards } from '@/components/home/TeamCards';
+import { WhyCards } from '@/components/home/WhyCards';
+import { ButtonLink, Reveal } from '@/components/site/primitives';
+import { routes } from '@/content/site';
+import { usePageMeta } from '@/lib/meta';
 
-      <div className="relative flex-1 flex flex-col justify-end px-[6vw] pb-[10vh]">
-        <div className="flex items-center gap-4 mb-6 opacity-0" style={{ animation: 'fade 0.55s ease 0.3s forwards' }}>
-          <span className="block h-2 w-2 bg-accent" style={{ animation: 'pulse-ember 3.2s ease-in-out infinite' }} />
-          <p data-testid="text-coming-soon" className="font-mono text-xs sm:text-sm uppercase tracking-[0.4em] text-muted-foreground">
-            Coming soon
-          </p>
+export default function Home() {
+  usePageMeta({
+    title: 'Basalt Cyber Security: penetration testing and incident readiness, Northern Ireland',
+    description:
+      'Basalt tests where you are exposed and stays with your team until the fixes hold. Penetration testing, incident readiness and continuing security programmes, from small businesses to government departments.',
+  });
+
+  return (
+    <>
+      <Hero />
+      <PartnerStrip />
+      <WhyCards />
+      <PracticeBand />
+      <HowItWorks />
+      <Audiences />
+
+      <section aria-labelledby="team-title" className="pb-24 md:pb-36">
+        <div className="container-x">
+          <Reveal className="mb-12 flex flex-col gap-6 md:mb-16 md:flex-row md:items-end md:justify-between">
+            <div className="max-w-[44rem]">
+              <h2 id="team-title" className="type-h1">
+                Put the people doing the work in view
+              </h2>
+              <p className="text-xl-body mt-6 text-gray-60">
+                Seniority is tangible when the person who assessed the risk can defend the conclusion to your board,
+                then answer the engineer&rsquo;s question afterwards.
+              </p>
+            </div>
+            <ButtonLink href={routes.team} variant="outline" className="self-start md:self-auto">
+              Meet the team
+            </ButtonLink>
+          </Reveal>
+          <TeamCards />
         </div>
-        <div
-          className="h-px w-full bg-foreground/80 origin-left mb-4"
-          style={{ transform: 'scaleX(0)', animation: 'drawx 0.65s cubic-bezier(.7,0,.2,1) 0.05s forwards' }}
-        />
-        <div className="overflow-hidden">
-          <h1
-            data-testid="text-brand"
-            className="font-sans font-black uppercase leading-[0.8] tracking-[-0.04em] text-foreground opacity-0 origin-bottom"
-            style={{
-              fontSize: 'clamp(4.5rem, 24vw, 26rem)',
-              fontStretch: '62%',
-              animation: 'rise 0.65s cubic-bezier(.2,.8,.2,1) 0.15s forwards',
-            }}
-          >
-            Basalt
-          </h1>
-        </div>
-      </div>
-    </main>
+      </section>
+
+      <FieldNoteBento />
+      <PartnersContext />
+      <HelpAndReadiness />
+      <ClosingCta />
+    </>
   );
 }
