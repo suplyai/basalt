@@ -6,6 +6,9 @@ import { logger } from "./lib/logger";
 
 const app: Express = express();
 
+// Behind the hosting proxy: use the forwarded client address for per-visitor rate limits.
+app.set("trust proxy", true);
+
 app.use(
   pinoHttp({
     logger,

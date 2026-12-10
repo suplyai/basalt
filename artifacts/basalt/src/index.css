@@ -89,6 +89,11 @@
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
   }
+  /* Website lookup: an indeterminate bar sweeping across while the profile is written. */
+  @keyframes lookup-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(300%); }
+  }
 }
 
 /* shadcn/ui primitives (toast, tooltip) still read these. */

@@ -1,12 +1,15 @@
 import { useState } from 'react';
 import { Link } from 'wouter';
+import { CompanyLookup, ORG_SIZES, type ConfirmedProfile } from '@/components/lookup/CompanyLookup';
 import { PageHero } from '@/components/site/Layout';
 import { ChipGroup, EnquiryForm, Field, TextArea, TextInput, type FieldErrors } from '@/components/site/forms';
 import { contact, routes } from '@/content/site';
 import { isEmail } from '@/lib/enquiries';
 import { usePageMeta } from '@/lib/meta';
 
-const SIZES = ['Small business', 'Growing organisation', 'Enterprise', 'Government or public sector'] as const;
+const SIZES = ORG_SIZES;
+const SECURITY_VENDORS =
+  /crowdstrike|palo alto|zscaler|cloudflare|defender|sentinel|sophos|fortinet|fortigate|okta|duo|mimecast|proofpoint|darktrace|splunk|check point|cisco|barracuda|eset|bitdefender|trend micro|qualys|tenable|rapid7|intune|entra|knowbe4/i;
 const TOPICS = [
   'Penetration test',
   'Incident readiness',
@@ -30,6 +33,27 @@ export default function Contact() {
   const [phone, setPhone] = useState('');
   const [tools, setTools] = useState('');
   const [message, setMessage] = useState('');
+  const [profile, setProfile] = useState<ConfirmedProfile | null>(null);
+
+  /** Fill in what the visitor has not typed yet from the profile they confirmed. */
+  const applyProfile = (p: ConfirmedProfile) => {
+    setProfile(p);
+    if (!org.trim() && p.name) setOrg(p.name);
+    if (!size.length && p.size) setSize([p.size]);
+    if (!topics.length) {
+      const suggested = TOPICS.filter((t) => p.suggestedFocus.some((f) => f.topic === t));
+      if (suggested.length) setTopics(suggested);
+    }
+    if (!tools.trim()) {
+      // Only security-relevant services: email platforms, website protection and named security vendors.
+      const seen = p.techSeen.filter((t) => /email$|protection|firewall/i.test(t.role)).map((t) => t.name);
+      const vendors = p.toolsMentioned.filter((t) => SECURITY_VENDORS.test(t));
+      const named = [...seen, ...vendors].filter(
+        (t, i, all) => all.findIndex((u) => u.toLowerCase().includes(t.toLowerCase()) || t.toLowerCase().includes(u.toLowerCase())) === i,
+      );
+      if (named.length) setTools(named.join(', '));
+    }
+  };
 
   const validate = (): FieldErrors => ({
     'c-name': name.trim() ? undefined : 'Enter your name.',
@@ -46,47 +70,49 @@ export default function Contact() {
       />
       <section className="pb-24 md:pb-36">
         <div className="container-x grid gap-10 lg:grid-cols-12 lg:gap-6">
-          <EnquiryForm
-            kind="consultant"
-            className="lg:col-span-7"
-            validate={validate}
-            getData={() => ({ size, topics, name, org, email, phone, tools, message })}
-            submitLabel="Send to a consultant"
-            sentTitle="Thank you, it is with a consultant"
-            sentBody={<p>A consultant will reply by email, usually with a few questions and a suggested first step.</p>}
-          >
-            {(errors) => (
-              <>
-                <ChipGroup label="Your organisation" options={SIZES} value={size} onChange={setSize} />
-                <ChipGroup label="What is on your mind?" options={TOPICS} value={topics} onChange={setTopics} multiple />
-                <div className="grid gap-6 sm:grid-cols-2">
-                  <Field label="Name" htmlFor="c-name" error={errors['c-name']}>
-                    <TextInput id="c-name" autoComplete="name" value={name} onChange={setName} error={errors['c-name']} />
+          <div className="space-y-6 lg:col-span-7">
+            <CompanyLookup onConfirm={applyProfile} onClear={() => setProfile(null)} />
+            <EnquiryForm
+              kind="consultant"
+              validate={validate}
+              getData={() => ({ size, topics, name, org, email, phone, tools, message, companyProfile: profile })}
+              submitLabel="Send to a consultant"
+              sentTitle="Thank you, it is with a consultant"
+              sentBody={<p>A consultant will reply by email, usually with a few questions and a suggested first step.</p>}
+            >
+              {(errors) => (
+                <>
+                  <ChipGroup label="Your organisation" options={SIZES} value={size} onChange={setSize} />
+                  <ChipGroup label="What is on your mind?" options={TOPICS} value={topics} onChange={setTopics} multiple />
+                  <div className="grid gap-6 sm:grid-cols-2">
+                    <Field label="Name" htmlFor="c-name" error={errors['c-name']}>
+                      <TextInput id="c-name" autoComplete="name" value={name} onChange={setName} error={errors['c-name']} />
+                    </Field>
+                    <Field label="Organisation" htmlFor="c-org" optional>
+                      <TextInput id="c-org" autoComplete="organization" value={org} onChange={setOrg} />
+                    </Field>
+                    <Field label="Work email" htmlFor="c-email" error={errors['c-email']}>
+                      <TextInput id="c-email" type="email" autoComplete="email" value={email} onChange={setEmail} error={errors['c-email']} />
+                    </Field>
+                    <Field label="Phone" htmlFor="c-phone" optional>
+                      <TextInput id="c-phone" type="tel" autoComplete="tel" value={phone} onChange={setPhone} />
+                    </Field>
+                  </div>
+                  <Field
+                    label="Security tools you already use"
+                    htmlFor="c-tools"
+                    optional
+                    hint="For example CrowdStrike Falcon, Palo Alto Networks firewalls, Cloudflare or Zscaler."
+                  >
+                    <TextInput id="c-tools" value={tools} onChange={setTools} />
                   </Field>
-                  <Field label="Organisation" htmlFor="c-org" optional>
-                    <TextInput id="c-org" autoComplete="organization" value={org} onChange={setOrg} />
+                  <Field label="How can we help?" htmlFor="c-message" error={errors['c-message']}>
+                    <TextArea id="c-message" rows={5} value={message} onChange={setMessage} error={errors['c-message']} />
                   </Field>
-                  <Field label="Work email" htmlFor="c-email" error={errors['c-email']}>
-                    <TextInput id="c-email" type="email" autoComplete="email" value={email} onChange={setEmail} error={errors['c-email']} />
-                  </Field>
-                  <Field label="Phone" htmlFor="c-phone" optional>
-                    <TextInput id="c-phone" type="tel" autoComplete="tel" value={phone} onChange={setPhone} />
-                  </Field>
-                </div>
-                <Field
-                  label="Security tools you already use"
-                  htmlFor="c-tools"
-                  optional
-                  hint="For example CrowdStrike Falcon, Palo Alto Networks firewalls, Cloudflare or Zscaler."
-                >
-                  <TextInput id="c-tools" value={tools} onChange={setTools} />
-                </Field>
-                <Field label="How can we help?" htmlFor="c-message" error={errors['c-message']}>
-                  <TextArea id="c-message" rows={5} value={message} onChange={setMessage} error={errors['c-message']} />
-                </Field>
-              </>
-            )}
-          </EnquiryForm>
+                </>
+              )}
+            </EnquiryForm>
+          </div>
 
           <aside className="space-y-6 lg:col-span-4 lg:col-start-9">
             <div className="card bg-moss-10 lg:p-8">
