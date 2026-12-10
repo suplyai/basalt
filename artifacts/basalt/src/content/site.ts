@@ -16,6 +16,32 @@ export const contact = {
   location: 'Northern Ireland',
 } as const;
 
+export type Accreditation = {
+  id: string;
+  name: string;
+  detail: string;
+  /** Certificate or registration number. Shown when set; leave empty until confirmed. */
+  reference?: string;
+  /** Official badge artwork issued with the certificate, e.g. '/accreditations/cyber-essentials.png'. */
+  badge?: string;
+};
+
+/**
+ * Accreditations listed at the bottom of the footer.
+ *
+ * TODO before launch: list only what Basalt holds today, and add each
+ * certificate or ICO registration number. The Cyber Essentials marks may only
+ * be shown with a current certificate, using the artwork issued with it. The
+ * ICO does not allow its logo to be used, so that entry stays text only.
+ */
+export const accreditations: Accreditation[] = [
+  { id: 'cyber-essentials', name: 'Cyber Essentials', detail: 'Certified' },
+  { id: 'cyber-essentials-plus', name: 'Cyber Essentials Plus', detail: 'Certified' },
+  { id: 'defence-cyber-certification', name: 'Defence Cyber Certification', detail: 'Level 0' },
+  { id: 'ni-cyber', name: 'NI Cyber', detail: 'Member' },
+  { id: 'ico', name: 'Registered with the ICO', detail: 'Information Commissioner’s Office' },
+];
+
 export const routes = {
   home: '/',
   services: '/services',
